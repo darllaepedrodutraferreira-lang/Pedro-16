@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Darlla ❤️ Pedro</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ff758c, #ff7eb3);
+      text-align: center;
+      padding: 40px;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 520px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+      min-height: 80px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Pedro ❤️ Darlla</h1>
+
+  <p id="mensagem">
+    Escolhe uma carta, meu amor 💌
+  </p>
+
+  <!-- BOTÕES DAS CARTAS -->
+  <div>
+    <button onclick="carta(1)">1</button>
+    <button onclick="carta(2)">2</button>
+    <button onclick="carta(3)">3</button>
+    <button onclick="carta(4)">4</button>
+    <button onclick="carta(5)">5</button>
+    <button onclick="carta(6)">6</button>
+    <button onclick="carta(7)">7</button>
+    <button onclick="carta(8)">8</button>
+  </div>
+
+  <div>
+    <button onclick="carta(9)">9</button>
+    <button onclick="carta(10)">10</button>
+    <button onclick="carta(11)">11</button>
+    <button onclick="carta(12)">12</button>
+    <button onclick="carta(13)">13</button>
+    <button onclick="carta(14)">14</button>
+    <button onclick="carta(15)">15</button>
+    <button onclick="carta(16)">16</button>
+  </div>
+
+  <br>
+
+  <button onclick="mensagemSecreta()">🔒 Abra quando estiver triste</button>
+
+  <p id="dias"></p>
+</div>
+
+<!-- MÚSICA (pode trocar o link depois) -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  var cartas = [
+    "Você é a melhor coisa da minha vida 💖",
+    "Eu te amo mais a cada dia 💘",
+    "Mesmo quando não escrevi, pensei em você ❤️",
+    "Seu abraço é meu lugar favorito 🥹",
+    "Você me faz feliz de um jeito único 💕",
+    "Eu escolheria você mil vezes 💖",
+    "Você é meu sonho realizado 💘",
+    "Com você tudo fica melhor ❤️",
+    "Eu amo seu jeito, seu sorriso, tudo em você 😍",
+    "Você é meu porto seguro 💕",
+    "Meu coração é todinho seu 💖",
+    "Você ilumina meus dias 💘",
+    "Eu amo estar com você ❤️",
+    "Você é minha paz 🥹",
+    "Nossa história é a minha favorita 💕",
+    "Eu te amo infinitamente 💖"
+  ];
+
+  function carta(num) {
+    document.getElementById("mensagem").innerHTML = cartas[num - 1];
+  }
+
+  function mensagemSecreta() {
+    document.getElementById("mensagem").innerHTML =
+      "Ei meu amor… eu sei que nem todos os dias são fáceis, mas lembra: você não está sozinho. Eu estou com você sempre. Eu te amo mais do que tudo 💖";
+  }
+
+  // CONTADOR
+  var dataInicio = new Date("2023-03-26");
+  var hoje = new Date();
+  var dias = Math.floor((hoje - dataInicio) / (1000 * 60 * 60 * 24));
+
+  document.getElementById("dias").innerHTML =
+    "Estamos juntos há " + dias + " dias 💕";
+
+  // CORAÇÕES
+  function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("heart");
+    coracao.innerHTML = "💖";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 5000);
+  }
+
+  setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html> 
+
+
+
